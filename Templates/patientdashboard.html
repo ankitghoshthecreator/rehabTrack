@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RehabTrack - Patient Dashboard</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-light: #eff6ff;
+      --success: #22c55e;
+      --success-light: #dcfce7;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.03);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Top Navigation ── */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .notification-btn {
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+    .notification-btn:hover { color: var(--text-main); }
+    
+    .notification-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 8px;
+      height: 8px;
+      background-color: var(--danger);
+      border-radius: 50%;
+      border: 2px solid var(--bg-card);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-info {
+      text-align: right;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .user-id {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: #e2e8f0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 20px;
+      overflow: hidden;
+    }
+
+    /* ── Main Content Area ── */
+    main {
+      flex: 1;
+      padding: 40px;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .welcome-section {
+      margin-bottom: 32px;
+    }
+
+    .welcome-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .welcome-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Layout Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    /* Left Column Content */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Next Session Card */
+    .next-session-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .session-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .session-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .session-details .label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .session-details .date {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .session-details .time {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .btn-join {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    }
+    .btn-join:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(59,130,246,0.4);
+    }
+    .btn-join:active { transform: translateY(0); }
+
+    /* Action Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .action-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 32px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .action-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .action-icon-wrapper {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    
+    .icon-chat { background: #eff6ff; color: #3b82f6; }
+    .icon-exercise { background: #f0fdf4; color: #22c55e; }
+    .icon-upload { background: #faf5ff; color: #a855f7; }
+
+    .action-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Right Column Content */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Professional Care Card */
+    .care-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .therapist-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .therapist-avatar {
+      width: 56px;
+      height: 56px;
+      background: var(--text-main);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+    }
+
+    .therapist-details .name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .therapist-details .title {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-quick-chat {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-quick-chat:hover {
+      background: var(--border);
+    }
+
+    /* Progress Card */
+    .progress-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .progress-circle-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 24px 0 32px;
+      position: relative;
+    }
+
+    .progress-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: conic-gradient(var(--success) 75%, #f1f5f9 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .progress-circle::before {
+      content: '';
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: var(--bg-card);
+      border-radius: 50%;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .progress-value {
+      position: relative;
+      text-align: center;
+    }
+    
+    .percent {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    
+    .label-complete {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .progress-msg {
+      background: var(--success-light);
+      color: #166534;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: auto;
+      padding: 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .copyright {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      main { padding: 24px 16px; }
+      header { padding: 16px; }
+      
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .next-session-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+      }
+      
+      .session-info {
+        flex-direction: column;
+      }
+      
+      .btn-join { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="/patient_dashboard" class="brand">
+      <div class="brand-icon">
+        <i class="ph-bold ph-bandaids"></i>
+      </div>
+      <h1>RehabTrack</h1>
+    </a>
+
+    <div class="header-right">
+      <button class="notification-btn" aria-label="Notifications">
+        <i class="ph-fill ph-bell"></i>
+        <div class="notification-dot"></div>
+      </button>
+
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="user-name">Shashvat Dubey</span>
+          <span class="user-id">Patient ID: ##190</span>
+        </div>
+        <div class="avatar">
+          <i class="ph-fill ph-user"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main>
+    <div class="welcome-section">
+      <h2 class="welcome-title">Hello, Shashvat!</h2>
+      <p class="welcome-subtitle">You're doing great this week. Keep up the momentum!</p>
+    </div>
+
+    <div class="dashboard-grid">
+      
+      <!-- Left Column -->
+      <div class="left-col">
+        
+        <!-- Next Session -->
+        <div class="next-session-card">
+          <div class="session-info">
+            <div class="session-icon">
+              <i class="ph-fill ph-calendar-blank"></i>
+            </div>
+            <div class="session-details">
+              <span class="label">Your Next Session</span>
+              <div class="date">Tomorrow, Oct 24</div>
+              <div class="time">at 10:00 AM</div>
+            </div>
+          </div>
+          
+          <button class="btn-join">
+            <i class="ph-fill ph-video-camera"></i> Join Session
+          </button>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="action-grid">
+          <a id="chatCard" href="#" class="action-card">
+            <div class="action-icon-wrapper icon-chat">
+              <i class="ph-fill ph-chat-centered-text"></i>
+            </div>
+            <span class="action-name">Chat with Therapist</span>
+          </a>
+          
+          <a id="exerciseCard" href="#" class="action-card">
+            <div class="action-icon-wrapper icon-exercise">
+              <i class="ph-fill ph-play-circle"></i>
+            </div>
+            <span class="action-name">Record Exercise</span>
+          </a>
+          
+          <label id="uploadCard" for="uploadInput" class="action-card" style="cursor:pointer;">
+            <div class="action-icon-wrapper icon-upload">
+              <i class="ph-fill ph-cloud-arrow-up"></i>
+            </div>
+            <span class="action-name">Upload Video</span>
+          </label>
+          <!-- Hidden file input for Upload Video -->
+          <input type="file" id="uploadInput" accept="video/*" style="display:none;" onchange="handleUpload(this)">
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-col">
+        
+        <!-- Therapist Profile -->
+        <div class="care-card">
+          <div class="card-header">Your Professional Care</div>
+          
+          <div class="therapist-info">
+            <div class="therapist-avatar">
+              <i class="ph-fill ph-user"></i>
+            </div>
+            <div class="therapist-details">
+              <div class="name">Dr. Aditya Singh Chib</div>
+              <div class="title">Senior Physiotherapist</div>
+            </div>
+          </div>
+          
+          <button class="btn-quick-chat" id="quickChatBtn">
+            <i class="ph-fill ph-chat-teardrop-dots"></i> Quick Chat
+          </button>
+        </div>
+
+        <!-- Weekly Progress -->
+        <div class="progress-card">
+          <div class="card-header">Weekly Progress</div>
+          
+          <div class="progress-circle-wrap">
+            <div class="progress-circle">
+              <div class="progress-value">
+                <span class="percent">75%</span>
+                <span class="label-complete">COMPLETE</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="progress-msg">
+            "Almost there! Just 2 more exercises to reach your goal."
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="disclaimer">
+      <i class="ph-fill ph-shield-check"></i> Feeling pain? Always consult your doctor before continuing.
+    </div>
+    <div class="copyright">
+      © 2024 RehabTrack. Powered by Professional Care.
+    </div>
+  </footer>
+
+<script>
+  // Read therapist name from the page
+  const therapistNameEl = document.querySelector('.therapist-details .name');
+  const therapistName = therapistNameEl ? therapistNameEl.textContent.trim() : 'Dr. Aditya Singh Chib';
+  const encodedName = encodeURIComponent(therapistName);
+
+  // Quick Chat button (right panel)
+  document.getElementById('quickChatBtn').addEventListener('click', function() {
+    window.location.href = '/patientChat?therapist=' + encodedName;
+  });
+
+  // Chat with Therapist action card
+  document.getElementById('chatCard').addEventListener('click', function(e) {
+    e.preventDefault();
+    window.location.href = '/patientChat?therapist=' + encodedName;
+  });
+
+  // Record Exercise action card → exercise with therapist name
+  document.getElementById('exerciseCard').addEventListener('click', function(e) {
+    e.preventDefault();
+    window.location.href = '/exercise?therapist=' + encodedName;
+  });
+
+  // Join Session button → exercise with therapist name
+  document.querySelector('.btn-join').addEventListener('click', function() {
+    window.location.href = '/exercise?therapist=' + encodedName;
+  });
+
+  // Upload Video: show toast after file selected
+  function handleUpload(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    showUploadToast(`Uploading "${file.name}" to ${therapistName}...`);
+  }
+
+  function showUploadToast(msg) {
+    const toast = document.createElement('div');
+    toast.textContent = msg;
+    Object.assign(toast.style, {
+      position: 'fixed', bottom: '32px', left: '50%', transform: 'translateX(-50%)',
+      background: '#0f172a', color: '#fff', padding: '14px 24px', borderRadius: '12px',
+      fontFamily: 'Inter, sans-serif', fontSize: '14px', fontWeight: '600',
+      boxShadow: '0 8px 24px rgba(0,0,0,0.2)', zIndex: '9999',
+      transition: 'opacity 0.4s', opacity: '0'
+    });
+    document.body.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '1'; }, 50);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 400);
+    }, 4000);
+  }
+</script>
+</body>
+</html>

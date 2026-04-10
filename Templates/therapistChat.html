@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapist Chat - RehabTrack</title>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/therapistChat.css') }}">
+</head>
+<body>
+
+    <!-- Very Slim Sidebar -->
+    <aside class="sidebar-slim">
+        <div class="logo">
+            <i class="ph-bold ph-bandaids"></i>
+        </div>
+        <div class="nav-icons">
+            <div class="icon-wrapper">
+                <i class="ph ph-squares-four"></i>
+            </div>
+            <div class="icon-wrapper active">
+                <i class="ph-fill ph-chat-circle"></i>
+            </div>
+            <div class="icon-wrapper">
+                <i class="ph ph-users"></i>
+            </div>
+            <div class="icon-wrapper">
+                <i class="ph ph-calendar-blank"></i>
+            </div>
+            <div class="icon-wrapper">
+                <i class="ph ph-chart-bar"></i>
+            </div>
+        </div>
+        <div class="sidebar-bottom">
+            <div class="icon-wrapper">
+                <i class="ph ph-gear"></i>
+            </div>
+            <div class="profile-pic">
+                 <img src="https://ui-avatars.com/api/?name=Dr+Smith&background=E8F0FE&color=0A66C2" alt="Dr">
+            </div>
+        </div>
+    </aside>
+
+    <!-- Messages List -->
+    <section class="messages-panel">
+        <div class="messages-header">
+            <h2>Messages</h2>
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" placeholder="Search patients...">
+            </div>
+        </div>
+        <div class="chat-list">
+            <!-- Chat Item 1 (Active) -->
+            <div class="chat-item active">
+                <div class="chat-item-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Jenkins&background=random" alt="User">
+                    <div class="status-dot"></div>
+                </div>
+                <div class="chat-item-content">
+                    <div class="chat-item-top">
+                        <span class="chat-item-name">Sarah Jenkins</span>
+                        <span class="chat-item-time" style="color:var(--primary-blue);">ACTIVE</span>
+                    </div>
+                    <div class="chat-item-desc">Post-ACL Rehab • Week 4</div>
+                    <div class="chat-item-message">Can we adjust the squat reps?</div>
+                </div>
+            </div>
+
+            <!-- Chat Item 2 -->
+            <div class="chat-item">
+                <div class="chat-item-avatar">
+                    <img src="https://ui-avatars.com/api/?name=David+Chen&background=random" alt="User">
+                </div>
+                <div class="chat-item-content">
+                    <div class="chat-item-top">
+                        <span class="chat-item-name">David Chen</span>
+                        <span class="chat-item-time">10M AGO</span>
+                    </div>
+                    <div class="chat-item-desc">Lumbar Strain Recovery</div>
+                    <div class="chat-item-message">Thanks for the video demo!</div>
+                </div>
+            </div>
+
+            <!-- Chat Item 3 -->
+            <div class="chat-item">
+                <div class="chat-item-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Elena+Rossi&background=random" alt="User">
+                </div>
+                <div class="chat-item-content">
+                    <div class="chat-item-top">
+                        <span class="chat-item-name">Elena Rossi</span>
+                        <span class="chat-item-time">1H AGO</span>
+                    </div>
+                    <div class="chat-item-desc">Shoulder Impingement</div>
+                    <div class="chat-item-message">Sent a PDF of the MRI report.</div>
+                </div>
+            </div>
+        </div>
+        <div class="view-all-link">View All Patients</div>
+    </section>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="chat-header-user">
+                <div class="avatar">
+                    <i class="ph ph-user"></i>
+                </div>
+                <div class="chat-header-info">
+                    <h3>{{ patient_name }}</h3>
+                    <p>Post-ACL Reconstruction Surgery <span class="status-pill">In Progress</span></p>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <i class="ph ph-video-camera action-icon"></i>
+                <i class="ph ph-info action-icon"></i>
+                <button class="btn-file">
+                    <i class="ph ph-file-text"></i> Patient File
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages">
+            <div class="date-divider">
+                <span>Today</span>
+            </div>
+
+            <!-- Received Message -->
+            <div class="message-row received">
+                <img src="https://ui-avatars.com/api/?name={{ patient_name|urlencode }}&background=random" class="message-avatar" alt="User">
+                <div class="message-content-wrapper">
+                    <div class="message-bubble">
+                        Hi Dr. Miller! I'm feeling some slight tension in my hamstring during the eccentric phase of the bridge exercise. Is this normal at week 4?
+                    </div>
+                    <span class="message-time">09:15 AM</span>
+                </div>
+            </div>
+
+            <!-- Sent Message -->
+            <div class="message-row sent">
+                <div class="message-avatar" style="background-color:var(--blue-btn-bg); color:white; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:bold;">
+                    DR
+                </div>
+                <div class="message-content-wrapper">
+                    <div class="message-bubble">
+                        Hi {{ patient_name.split(' ')[0] if patient_name else 'there' }}! A small amount of tension is expected as we load the graft, but it shouldn't be painful. Let's reduce the range of motion by 20% for today. I've sent a modified version of the exercise below.
+                    </div>
+                    <span class="message-time">09:22 AM</span>
+                </div>
+            </div>
+
+            <!-- Sent Media Card -->
+            <div class="message-row sent">
+                <div class="message-content-wrapper" style="align-items: flex-end;">
+                    <div class="media-card">
+                        <div class="media-thumbnail">
+                            <div class="play-btn">
+                                <i class="ph-fill ph-play"></i>
+                            </div>
+                        </div>
+                        <div class="media-info">
+                            <h4>Modified Glute Bridge (Level 2)</h4>
+                            <p>3 Sets • 10 Reps • 2s Hold</p>
+                            <button class="btn-outline-full">VIEW INSTRUCTIONS</button>
+                        </div>
+                    </div>
+                    <span class="message-time">Sent by you • 09:25 AM</span>
+                </div>
+            </div>
+
+            <div class="encryption-notice">
+                <i class="ph-fill ph-shield-check"></i> SECURE ENCRYPTED SESSION
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+            <div class="input-icons">
+                <i class="ph ph-paperclip"></i>
+                <i class="ph ph-video-camera"></i>
+            </div>
+            
+            <div class="input-wrapper">
+                <input type="text" placeholder="Type a professional message...">
+                <i class="ph ph-smiley emoji-icon"></i>
+            </div>
+
+            <button class="send-exercise-btn">
+                <i class="ph ph-barbell"></i> SEND EXERCISE
+            </button>
+            <button class="send-btn">
+                <i class="ph-fill ph-paper-plane-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Right Panel (Overview) -->
+    <aside class="right-panel">
+        <div class="panel-section">
+            <h3>Patient Overview</h3>
+            <div class="overview-card">
+                <div class="overview-card-header">
+                    <span>Recovery Goal</span>
+                    <span class="percent">65%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="overview-target">
+                    Target: Return to running by Week 12
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-section">
+            <h3>Recent Activity</h3>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon success">
+                        <i class="ph-bold ph-check"></i>
+                    </div>
+                    <div class="activity-info">
+                        <h4>Completed Workout</h4>
+                        <p>Morning Session • 2h ago</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon warning">
+                        <i class="ph-bold ph-warning"></i>
+                    </div>
+                    <div class="activity-info">
+                        <h4>High Pain Reported</h4>
+                        <p>Evening Session • Yesterday</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-section">
+            <h3>Next Session</h3>
+            <div class="next-session-card">
+                <div class="session-row">
+                    <i class="ph ph-calendar"></i>
+                    <span>Oct 24, 2023</span>
+                </div>
+                <div class="session-row">
+                    <i class="ph ph-clock"></i>
+                    <span>02:30 PM</span>
+                </div>
+                <button class="btn-reschedule">Reschedule</button>
+            </div>
+        </div>
+    </aside>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RehabTrack – Patient Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(150deg, #f8fafc 0%, #edf2f7 50%, #f1f5f9 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo-container {
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: #e1effe;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: #1d4ed8;
+      font-size: 28px;
+    }
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .brand-subtitle {
+      font-size: 14.5px;
+      color: #475569;
+    }
+    
+    .card {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06), 0 2px 10px rgba(0,0,0,0.03);
+    }
+    
+    .field { margin-bottom: 20px; }
+    
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .forgot-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #3b82f6;
+      text-decoration: none;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+    
+    .input-wrap {
+      position: relative;
+      display: flex;
+    }
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      font-size: 18px;
+      pointer-events: none;
+    }
+    .input-wrap input {
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0 42px;
+      font-size: 14.5px;
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-wrap input::placeholder { color: #94a3b8; }
+    .input-wrap input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+    .eye-btn {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 18px;
+    }
+    .eye-btn:hover { color: #64748b; }
+    
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .checkbox-wrap input {
+      width: 16px;
+      height: 16px;
+      accent-color: #3b82f6;
+      cursor: pointer;
+    }
+    .checkbox-label {
+      font-size: 13.5px;
+      color: #475569;
+    }
+    
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      background: #3b82f6;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-primary:active { transform: translateY(1px); }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #f1f5f9;
+    }
+    .divider span {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .btn-google {
+      width: 100%;
+      height: 48px;
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+    .btn-google:hover { background: #f8fafc; }
+    .g-logo { width: 18px; height: 18px; }
+    
+    .signup-link {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 14px;
+      color: #475569;
+    }
+    .signup-link a {
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .signup-link a:hover { text-decoration: underline; }
+    
+    .footer-links {
+      margin-top: 32px;
+      display: flex;
+      gap: 20px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .footer-links span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <i class="ph-bold ph-bandaids"></i>
+      </div>
+      <h1 class="brand-title">RehabTrack</h1>
+      <p class="brand-subtitle">Your recovery, guided remotely</p>
+    </div>
+    
+    <div class="card">
+      <form action="/patient_dashboard" method="GET">
+        <div class="field">
+          <div class="field-header">
+            <label for="email">Email Address</label>
+          </div>
+          <div class="input-wrap">
+            <i class="ph ph-envelope-simple input-icon"></i>
+            <input type="email" id="email" placeholder="e.g. name@example.com" required />
+          </div>
+        </div>
+        
+        <div class="field">
+          <div class="field-header">
+            <label for="password">Password</label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <div class="input-wrap">
+            <i class="ph ph-lock-key input-icon"></i>
+            <input type="password" id="password" placeholder="Enter your password" required />
+            <button type="button" class="eye-btn" onclick="togglePw(this)" aria-label="Toggle password visibility">
+              <i class="ph ph-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <label class="checkbox-wrap">
+          <input type="checkbox" id="keepSigned" />
+          <span class="checkbox-label">Keep me signed in</span>
+        </label>
+        
+        <button type="submit" class="btn-primary">
+          Log In to My Recovery <i class="ph-bold ph-arrow-right"></i>
+        </button>
+      </form>
+      
+      <div class="divider"><span>OR</span></div>
+      
+      <button class="btn-google" type="button">
+        <svg class="g-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.6 10.23c0-.68-.06-1.36-.17-2H10v3.79h5.4a4.6 4.6 0 01-2 3.02v2.51h3.23c1.89-1.74 2.97-4.3 2.97-7.32z" fill="#4285F4"/>
+          <path d="M10 20c2.7 0 4.96-.9 6.62-2.44l-3.23-2.51c-.9.6-2.04.96-3.39.96-2.6 0-4.81-1.76-5.6-4.12H1.07v2.6A9.99 9.99 0 0010 20z" fill="#34A853"/>
+          <path d="M4.4 11.89A6.01 6.01 0 014.09 10c0-.66.11-1.3.31-1.89V5.51H1.07A10 10 0 000 10c0 1.61.38 3.13 1.07 4.49l3.33-2.6z" fill="#FBBC05"/>
+          <path d="M10 3.96a5.4 5.4 0 013.82 1.5l2.86-2.86A9.58 9.58 0 0010 0 9.99 9.99 0 001.07 5.51l3.33 2.6C5.19 5.72 7.4 3.96 10 3.96z" fill="#EA4335"/>
+        </svg>
+        Continue with Google
+      </button>
+    </div>
+    
+    <div class="signup-link">
+      New to RehabTrack? <a href="/patient_register">Create an account</a>
+    </div>
+    
+    <div class="footer-links">
+      <span><i class="ph ph-headset"></i> 24/7 Support</span>
+      <span><i class="ph-fill ph-check-circle" style="color:#64748b"></i> Secure Login</span>
+      <span><i class="ph ph-wheelchair"></i> AODA Compliant</span>
+    </div>
+  </div>
+
+  <script>
+    function togglePw(btn) {
+      const inp = document.getElementById('password');
+      const icon = btn.querySelector('i');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.classList.remove('ph-eye');
+        icon.classList.add('ph-eye-slash');
+        icon.style.color = '#3b82f6';
+      } else {
+        inp.type = 'password';
+        icon.classList.remove('ph-eye-slash');
+        icon.classList.add('ph-eye');
+        icon.style.color = '#94a3b8';
+      }
+    }
+  </script>
+</body>
+</html>

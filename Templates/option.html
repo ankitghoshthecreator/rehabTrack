@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RehabTrack – Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(150deg, #e8f0f7 0%, #dce8f4 50%, #e6edf7 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .logo-container {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      background: #e1effe;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: #1d4ed8;
+      font-size: 32px;
+    }
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+    .brand-subtitle {
+      font-size: 15px;
+      color: #475569;
+      margin-top: 8px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08), 0 2px 10px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .option-btn {
+      width: 100%;
+      padding: 20px;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      color: #1e293b;
+      text-align: left;
+    }
+    .option-btn:hover {
+      border-color: #3b82f6;
+      background: #f8fafc;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59,130,246,0.1);
+    }
+    .option-btn:active {
+      transform: translateY(0);
+    }
+    .option-icon {
+      width: 48px;
+      height: 48px;
+      background: #eff6ff;
+      color: #2563eb;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .option-text-group {
+      flex: 1;
+    }
+    .option-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .option-desc {
+      font-size: 13px;
+      color: #64748b;
+      display: block;
+    }
+    .option-arrow {
+      color: #94a3b8;
+      font-size: 20px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .option-btn:hover .option-arrow {
+      transform: translateX(4px);
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <i class="ph-bold ph-bandaids"></i>
+      </div>
+      <h1 class="brand-title">RehabTrack</h1>
+      <p class="brand-subtitle">Your recovery, guided remotely</p>
+    </div>
+    
+    <div class="card">
+      <a href="/patient_login" class="option-btn">
+        <div class="option-icon">
+          <i class="ph-fill ph-user"></i>
+        </div>
+        <div class="option-text-group">
+          <span class="option-title">Login as Patient</span>
+          <span class="option-desc">Access your ongoing recovery protocols</span>
+        </div>
+        <i class="ph-bold ph-arrow-right option-arrow"></i>
+      </a>
+      
+      <a href="/therapist_login" class="option-btn">
+        <div class="option-icon" style="background: #f0fdf4; color: #16a34a;">
+          <i class="ph-fill ph-stethoscope"></i>
+        </div>
+        <div class="option-text-group">
+          <span class="option-title">Login as Therapist</span>
+          <span class="option-desc">Manage patients and mark attendance</span>
+        </div>
+        <i class="ph-bold ph-arrow-right option-arrow"></i>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

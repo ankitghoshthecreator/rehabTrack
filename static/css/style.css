@@ -1,0 +1,175 @@
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Inter, Arial, sans-serif;
+}
+
+body{
+background:#f5f7fb;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* background blobs */
+
+body::before,
+body::after{
+content:"";
+position:fixed;
+width:350px;
+height:350px;
+border-radius:50%;
+filter:blur(80px);
+z-index:-1;
+}
+
+body::before{
+background:#4f8dfd;
+top:-80px;
+right:-100px;
+}
+
+body::after{
+background:#4f8dfd;
+bottom:-120px;
+left:-120px;
+}
+
+/* container */
+
+.container{
+width:420px;
+background:white;
+padding:40px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* header */
+
+.logo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.logo img{
+width:40px;
+margin-bottom:10px;
+}
+
+.title{
+text-align:center;
+font-size:28px;
+font-weight:700;
+margin-bottom:6px;
+}
+
+.subtitle{
+text-align:center;
+color:#7a8aa0;
+font-size:14px;
+margin-bottom:25px;
+}
+
+/* inputs */
+
+.input-group{
+margin-bottom:18px;
+}
+
+.input-group label{
+display:block;
+font-size:13px;
+margin-bottom:6px;
+color:#3c4a5d;
+}
+
+.input-box{
+position:relative;
+}
+
+.input-box input{
+width:100%;
+padding:13px 40px;
+border:1px solid #e2e7ef;
+border-radius:10px;
+font-size:14px;
+}
+
+.input-box i{
+position:absolute;
+left:12px;
+top:13px;
+color:#8a97a8;
+}
+
+.eye{
+position:absolute;
+right:12px;
+top:13px;
+cursor:pointer;
+}
+
+/* checkbox */
+
+.checkbox{
+display:flex;
+align-items:center;
+font-size:13px;
+margin-bottom:20px;
+color:#7a8aa0;
+}
+
+/* buttons */
+
+.btn{
+width:100%;
+padding:14px;
+background:#2f80ed;
+border:none;
+border-radius:10px;
+color:white;
+font-weight:600;
+font-size:15px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.btn:hover{
+background:#1d6fe0;
+}
+
+.divider{
+text-align:center;
+margin:20px 0;
+color:#9aa6b5;
+font-size:12px;
+}
+
+.google-btn{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #e2e7ef;
+background:white;
+cursor:pointer;
+font-weight:500;
+}
+
+/* footer */
+
+.footer{
+text-align:center;
+margin-top:18px;
+font-size:13px;
+color:#7a8aa0;
+}
+
+.footer a{
+color:#2f80ed;
+text-decoration:none;
+font-weight:600;
+}

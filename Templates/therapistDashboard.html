@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapist Dashboard - RehabTrack</title>
+    <!-- Phosphor Icons for modern slick icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/therapistDashboard.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="ph-fill ph-bandaids" style="color: var(--primary-blue); font-size: 24px;"></i>
+            </div>
+            <span>RehabTrack</span>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="#" class="nav-item active">
+                    <div class="nav-left">
+                        <i class="ph ph-squares-four" style="font-size: 20px;"></i>
+                        <span>Dashboard</span>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-item">
+                    <div class="nav-left">
+                        <i class="ph ph-users" style="font-size: 20px;"></i>
+                        <span>Patients</span>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-item">
+                    <div class="nav-left">
+                        <i class="ph ph-video-camera" style="font-size: 20px;"></i>
+                        <span>Video Reviews</span>
+                    </div>
+                    <span class="badge">8</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-item">
+                    <div class="nav-left">
+                        <i class="ph ph-chat-circle" style="font-size: 20px;"></i>
+                        <span>Chat</span>
+                    </div>
+                    <span class="badge" style="background: transparent; color: var(--text-tertiary);">3</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-item">
+                    <div class="nav-left">
+                        <i class="ph ph-user" style="font-size: 20px;"></i>
+                        <span>Profile</span>
+                    </div>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="profile-pic">
+                <img src="https://ui-avatars.com/api/?name=Dr+Smith&background=E8F0FE&color=0A66C2&rounded=true" alt="Dr. Smith">
+            </div>
+            <div class="profile-info">
+                <div class="profile-name">Dr. Smith</div>
+                <div class="profile-role">Senior Therapist</div>
+            </div>
+            <i class="ph ph-gear" style="color: var(--text-secondary); font-size: 20px;"></i>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header-section">
+            <div class="greeting">
+                <h1 id="greetingMessage">Good Morning, Mr. Aditya</h1>
+                <p>Here's what's happening with your practice today, <span id="currentDateDisplay">October 24th</span>.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline">
+                    <i class="ph ph-calendar-blank"></i> Schedule
+                </button>
+                <button class="btn btn-primary">
+                    <i class="ph ph-plus"></i> New Patient
+                </button>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="ph ph-users-three"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Active Patients</h3>
+                    <div class="value">
+                        24 <span class="trend"><i class="ph-bold ph-trend-up"></i> 12%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card priority">
+                <span class="priority-tag">Priority</span>
+                <div class="card-icon" style="background-color: #E8F0FE; color: var(--primary-blue);">
+                    <i class="ph ph-play-circle"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Pending Reviews</h3>
+                    <div class="value">8</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-main);">
+                    <i class="ph ph-envelope-simple"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Unread Messages</h3>
+                    <div class="value">3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Left Col: Appointments -->
+            <div class="appointments-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="ph ph-calendar-check" style="color: var(--primary-blue);"></i> Today's Appointments</h2>
+                    <a href="#" class="section-link">View Calendar</a>
+                </div>
+                
+                <div class="appointments-list">
+                    <!-- Item 1 -->
+                    <div class="appointment-item" onclick="window.location.href='/therapistChat/James Wilson'" style="cursor: pointer;">
+                        <div class="time-col">
+                            <span class="time">09:00</span>
+                            <span class="ampm">AM</span>
+                        </div>
+                        <div class="info-col">
+                            <h4>James Wilson</h4>
+                            <p>Post-Op ACL Recovery • Session 4/12</p>
+                        </div>
+                        <div class="action-col">
+                            <span class="status-badge status-confirmed">Confirmed</span>
+                            <i class="ph ph-dots-three-vertical" style="color: var(--text-tertiary); font-size: 20px;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="appointment-item active" onclick="window.location.href='/therapistChat/Sarah Jenkins'" style="cursor: pointer;">
+                        <div class="time-col" style="color: var(--primary-blue);">
+                            <span class="time">10:30</span>
+                            <span class="ampm">AM</span>
+                        </div>
+                        <div class="info-col">
+                            <h4>Sarah Jenkins</h4>
+                            <p>Initial Assessment • Chronic Back Pain</p>
+                        </div>
+                        <div class="action-col">
+                            <button class="btn btn-primary btn-small" onclick="event.stopPropagation(); window.location.href='/therapistChat/Sarah Jenkins'">Join Call</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="appointment-item" onclick="window.location.href='/therapistChat/Robert Chen'" style="cursor: pointer;">
+                        <div class="time-col">
+                            <span class="time">01:45</span>
+                            <span class="ampm">PM</span>
+                        </div>
+                        <div class="info-col">
+                            <h4>Robert Chen</h4>
+                            <p>Shoulder Mobility • Follow-up</p>
+                        </div>
+                        <div class="action-col">
+                            <span class="status-badge status-waiting">Waiting</span>
+                            <i class="ph ph-dots-three-vertical" style="color: var(--text-tertiary); font-size: 20px;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="appointment-item" onclick="window.location.href='/therapistChat/Elena Rodriguez'" style="cursor: pointer;">
+                        <div class="time-col">
+                            <span class="time">03:30</span>
+                            <span class="ampm">PM</span>
+                        </div>
+                        <div class="info-col">
+                            <h4>Elena Rodriguez</h4>
+                            <p>Ankle Sprain • Final Progress Check</p>
+                        </div>
+                        <div class="action-col">
+                            <span class="status-badge status-confirmed">Confirmed</span>
+                            <i class="ph ph-dots-three-vertical" style="color: var(--text-tertiary); font-size: 20px;"></i>
+                        </div>
+                    </div>
+
+                    <a href="#" class="more-link">Show 2 more sessions</a>
+                </div>
+            </div>
+
+            <!-- Right Col: Video Uploads -->
+            <div class="uploads-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="ph ph-bell" style="color: var(--primary-blue);"></i> Video Uploads</h2>
+                </div>
+
+                <div class="uploads-list">
+                    <!-- Video 1 -->
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <div class="profile-pic">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" alt="User">
+                            </div>
+                            <div class="video-info">
+                                <h4>John Doe</h4>
+                                <p>Uploaded: Squat Form Check</p>
+                                <div class="video-time">
+                                    <div class="dot"></div>
+                                    12 MINUTES AGO
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-full btn-small">Review Video</button>
+                    </div>
+
+                    <!-- Video 2 -->
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <div class="profile-pic">
+                                <img src="https://ui-avatars.com/api/?name=Michael+Vance&background=random" alt="User">
+                            </div>
+                            <div class="video-info">
+                                <h4>Michael Vance</h4>
+                                <p>Uploaded: Lunge Progression</p>
+                                <div class="video-time">
+                                    <div class="dot"></div>
+                                    1 HOUR AGO
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-full btn-small">Review Video</button>
+                    </div>
+
+                    <!-- Notification -->
+                    <div class="video-card" style="background-color: transparent; border: 1px solid var(--border-color); padding: 12px;">
+                        <div class="video-card-header" style="margin-bottom:0px;">
+                            <div class="profile-pic">
+                                <img src="https://ui-avatars.com/api/?name=Sarah+Jenkins&background=random" alt="User">
+                            </div>
+                            <div class="video-info">
+                                <h4>Sarah Jenkins</h4>
+                                <p>Completed Daily Routine</p>
+                                <div class="video-time" style="color: var(--text-tertiary);">
+                                    3 HOURS AGO
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clear-btn">Clear all notifications</div>
+                </div>
+
+                <!-- Weekly Summary -->
+                <div class="weekly-summary">
+                    <h3>Weekly Summary</h3>
+                    <p>You've completed 18 out of 24 scheduled sessions this week. Great pace!</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span>75% COMPLETED</span>
+                        <span>6 REMAINING</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Set dynamic date
+        const dateOptions = { month: 'long', day: 'numeric' };
+        let currentDate = new Date().toLocaleDateString('en-US', dateOptions);
+        
+        const suffixes = ["th", "st", "nd", "rd"];
+        const day = new Date().getDate();
+        const v = day % 100;
+        const suffix = (suffixes[(v - 20) % 10] || suffixes[v] || suffixes[0]);
+        
+        document.getElementById('currentDateDisplay').textContent = `${currentDate}${suffix}`;
+
+        // Set dynamic greeting based on time of day
+        const hour = new Date().getHours();
+        let greeting = 'Good Evening';
+        if (hour < 12) greeting = 'Good Morning';
+        else if (hour < 18) greeting = 'Good Afternoon';
+        
+        document.getElementById('greetingMessage').textContent = `${greeting}, Mr. Aditya`;
+    </script>
+</body>
+</html>

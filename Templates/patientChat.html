@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat – RehabTrack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-light: #eff6ff;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --bubble-sent: #3b82f6;
+      --bubble-recv: #f1f5f9;
+      --success: #22c55e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-page);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    .chat-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--text-main); }
+
+    .therapist-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--text-main);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      border: 2px solid var(--bg-card);
+    }
+
+    .therapist-meta {
+      flex: 1;
+    }
+    .therapist-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+    .therapist-role {
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .header-action-btn {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .header-action-btn:hover {
+      background: var(--border);
+      color: var(--text-main);
+    }
+
+    /* ── Messages Area ── */
+    .messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .date-badge {
+      text-align: center;
+      margin: 8px 0;
+    }
+    .date-badge span {
+      background: var(--border);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .message-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .message-row.sent {
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--text-main);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .msg-avatar.patient {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .message-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 65%;
+    }
+    .message-row.sent .message-group {
+      align-items: flex-end;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .received .bubble {
+      background: var(--bubble-recv);
+      color: var(--text-main);
+      border-bottom-left-radius: 4px;
+    }
+    .sent .bubble {
+      background: var(--bubble-sent);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .secure-notice {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .secure-notice i { color: var(--success); font-size: 14px; }
+
+    /* ── Input Area ── */
+    .chat-input-bar {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .input-attach {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+    }
+    .input-attach:hover { color: var(--primary); }
+
+    .input-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap input {
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 0 48px 0 20px;
+      font-size: 14.5px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--bg-page);
+    }
+    .input-wrap input:focus {
+      border-color: var(--primary);
+      background: var(--bg-card);
+    }
+    .emoji-btn {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+    }
+
+    .send-btn {
+      width: 46px;
+      height: 46px;
+      background: var(--primary);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    }
+    .send-btn:hover {
+      background: var(--primary-hover);
+      transform: scale(1.05);
+    }
+    .send-btn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+
+  <!-- Chat Header -->
+  <div class="chat-header">
+    <button class="back-btn" onclick="history.back()" aria-label="Go back">
+      <i class="ph-bold ph-arrow-left"></i>
+    </button>
+
+    <div class="therapist-avatar">
+      <i class="ph-fill ph-user"></i>
+      <div class="online-dot"></div>
+    </div>
+
+    <div class="therapist-meta">
+      <span class="therapist-name" id="therapistName">Dr. Aditya Singh Chib</span>
+      <div class="therapist-role">
+        <i class="ph-fill ph-circle" style="font-size:8px;"></i> Online
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="header-action-btn" title="Video Call">
+        <i class="ph ph-video-camera"></i>
+      </button>
+      <button class="header-action-btn" title="Info">
+        <i class="ph ph-info"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="messages-area" id="messagesArea">
+
+    <div class="date-badge"><span>Today</span></div>
+
+    <!-- Received from therapist -->
+    <div class="message-row received">
+      <div class="msg-avatar">
+        <i class="ph-fill ph-user"></i>
+      </div>
+      <div class="message-group">
+        <div class="bubble">
+          Hi! How are you feeling after yesterday's session? Any soreness?
+        </div>
+        <span class="msg-time">09:10 AM</span>
+      </div>
+    </div>
+
+    <!-- Sent by patient -->
+    <div class="message-row sent">
+      <div class="msg-avatar patient">
+        <i class="ph-fill ph-user"></i>
+      </div>
+      <div class="message-group">
+        <div class="bubble">
+          I'm feeling okay! A little soreness in the left knee but nothing too bad.
+        </div>
+        <span class="msg-time">09:15 AM</span>
+      </div>
+    </div>
+
+    <!-- Received -->
+    <div class="message-row received">
+      <div class="msg-avatar">
+        <i class="ph-fill ph-user"></i>
+      </div>
+      <div class="message-group">
+        <div class="bubble">
+          That's expected at this stage. Make sure you apply ice for 15 minutes after your exercises today. I've adjusted your plan slightly for this week.
+        </div>
+        <span class="msg-time">09:18 AM</span>
+      </div>
+    </div>
+
+    <!-- Sent -->
+    <div class="message-row sent">
+      <div class="msg-avatar patient">
+        <i class="ph-fill ph-user"></i>
+      </div>
+      <div class="message-group">
+        <div class="bubble">
+          Thank you, doctor! I'll follow the updated plan. See you in tomorrow's session!
+        </div>
+        <span class="msg-time">09:22 AM</span>
+      </div>
+    </div>
+
+    <!-- Secure notice -->
+    <div class="secure-notice">
+      <i class="ph-fill ph-shield-check"></i> Messages are encrypted & private
+    </div>
+
+  </div>
+
+  <!-- Input Bar -->
+  <div class="chat-input-bar">
+    <button class="input-attach" title="Attach file">
+      <i class="ph ph-paperclip"></i>
+    </button>
+
+    <div class="input-wrap">
+      <input type="text" id="chatInput" placeholder="Type a message…" autocomplete="off">
+      <button class="emoji-btn" title="Emoji"><i class="ph ph-smiley"></i></button>
+    </div>
+
+    <button class="send-btn" id="sendBtn" title="Send">
+      <i class="ph-fill ph-paper-plane-right"></i>
+    </button>
+  </div>
+
+  <script>
+    // ── Read therapist name from URL parameter (passed from dashboard) ──
+    const params = new URLSearchParams(window.location.search);
+    const therapistName = params.get('therapist') || 'Dr. Aditya Singh Chib';
+    document.getElementById('therapistName').textContent = therapistName;
+    document.title = `Chat with ${therapistName} – RehabTrack`;
+
+    // ── Send message on button click or Enter key ──
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const messagesArea = document.getElementById('messagesArea');
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+      const row = document.createElement('div');
+      row.className = 'message-row sent';
+      row.innerHTML = `
+        <div class="msg-avatar patient">
+          <i class="ph-fill ph-user"></i>
+        </div>
+        <div class="message-group">
+          <div class="bubble">${escapeHtml(text)}</div>
+          <span class="msg-time">${time}</span>
+        </div>`;
+
+      // Insert before the secure notice
+      const notice = messagesArea.querySelector('.secure-notice');
+      messagesArea.insertBefore(row, notice);
+
+      chatInput.value = '';
+      messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // Scroll to bottom on load
+    window.addEventListener('load', () => {
+      messagesArea.scrollTop = messagesArea.scrollHeight;
+    });
+  </script>
+</body>
+</html>
